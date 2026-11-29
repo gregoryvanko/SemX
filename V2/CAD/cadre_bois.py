@@ -105,11 +105,12 @@ PETG_DENSITY = 1.27e-3            # g/mm³
 # la barre, au ras de laquelle arrive le bout du panneau, et son bras bas passe sous le coin
 # du panneau. Un peu plus serré que la barre et le panneau empilés, il les pince ensemble.
 CLIP_W = 14.0                     # largeur du clip, le long du bout du panneau
-CLIP_T = 2.5                      # épaisseur du dos et du bras haut
+CLIP_T = 2.5                      # épaisseur du bras haut, qui fléchit pour serrer
+CLIP_BACK_T = 3.5                 # épaisseur du dos, plus raide : le C s'ouvre par le bras haut
 CLIP_LIP_T = 2.0                  # épaisseur du bras bas, sous la face LED
-CLIP_HOOK = 12.0                  # bras haut : longueur sur le dessus de la barre
+CLIP_HOOK = 17.0                  # bras haut : longueur sur le dessus de la barre
 CLIP_LIP = 6.0                    # bras bas : longueur sous le bout du panneau
-CLIP_SQUEEZE = 0.4                # serrage : ouverture plus petite que barre + panneau
+CLIP_SQUEEZE = 1.2                # serrage : ouverture plus petite que barre + panneau (0,4 serrait trop peu)
 CLIP_CHAMFER = 0.8                # entrées chanfreinées au bout des bras
 CLIP_ROUND = 0.4                  # arrondi des arêtes du profil
 CLIP_BRK_CLEAR = 2.0              # jeu en x entre le clip arrière droit et le support du boîtier
@@ -236,11 +237,11 @@ def clip_profile():
     """Profil du clip dans le plan (u, v) : u vers l'intérieur du cadre depuis la face extérieure
     de la barre, v vers le haut depuis le dessous de la barre. Le panneau occupe v de -1 à 0."""
     from shapely.geometry import Polygon
-    t, lt, c = CLIP_T, CLIP_LIP_T, CLIP_CHAMFER
+    t, tb, lt, c = CLIP_T, CLIP_BACK_T, CLIP_LIP_T, CLIP_CHAMFER
     lo = -PANEL_T                                                    # dessus du bras bas : face LED
     hi = TW - CLIP_SQUEEZE                                           # dessous du bras haut
-    pts = [(-t, lo - lt), (CLIP_LIP, lo - lt), (CLIP_LIP, lo - c), (CLIP_LIP - c, lo), (0, lo), (0, hi),
-           (CLIP_HOOK - c, hi), (CLIP_HOOK, hi + c), (CLIP_HOOK, hi + t), (-t, hi + t)]
+    pts = [(-tb, lo - lt), (CLIP_LIP, lo - lt), (CLIP_LIP, lo - c), (CLIP_LIP - c, lo), (0, lo), (0, hi),
+           (CLIP_HOOK - c, hi), (CLIP_HOOK, hi + c), (CLIP_HOOK, hi + t), (-tb, hi + t)]
     poly = Polygon(pts)
     return poly.buffer(-CLIP_ROUND, 8).buffer(CLIP_ROUND, 8)         # arrondit les arêtes vives extérieures
 
@@ -575,7 +576,7 @@ def check():
     expect(hit.volume < 1e-3, f"clips loin du support du boîtier au plus bas ; clip arrière droit à "
            f"{PANEL_X[-1] + PANEL_W / 2 - max(shifted) - CLIP_W / 2:.0f} mm du coin" if shifted else
            "clips loin du support du boîtier au plus bas")
-    clip_top = FRAME_Z[-1] + TL + TW - CLIP_SQUEEZE + CLIP_T
+    clip_top = FRAME_Z[-1] + TL + TW + CLIP_T                      # bras haut relevé par la barre
     expect(clip_top <= LEG_H - TL - 5, f"clips, au plus haut, {LEG_H - TL - clip_top:.1f} mm sous la ceinture haute")
     pin_in = PIN_L - TW - FRAME_CLEAR
     expect(8 <= pin_in < TW - 1, f"goupille engagée de {pin_in:.0f} mm dans le côté du cadre lumière, épais de {TW:.0f} mm")

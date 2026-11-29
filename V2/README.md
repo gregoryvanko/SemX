@@ -148,23 +148,23 @@ L'adhésif double face lâche à la chaleur des panneaux. Chaque coin de panneau
 
 Le bout de chaque panneau arrive au ras de la face extérieure de la barre. Le clip se glisse depuis l'extérieur sur ce bout de barre :
 
-- son **bras haut**, de 12 mm, passe sur le dessus de la barre ;
-- son **dos**, de 2,5 mm, descend le long de la face extérieure de la barre et arrête le bout du panneau ;
+- son **bras haut**, de 17 mm et 2,5 mm d'épaisseur, passe sur le dessus de la barre ;
+- son **dos**, de 3,5 mm, plus raide, descend le long de la face extérieure de la barre et arrête le bout du panneau ;
 - son **bras bas**, de 6 mm, passe sous le coin du panneau, côté LED, sur 14 mm de large.
 
-L'ouverture fait 20,6 mm pour 21 mm de barre et de panneau empilés : en s'écartant de 0,4 mm, le bras haut pince le panneau contre la barre. Les bouts des bras sont chanfreinés pour entrer facilement.
+L'ouverture fait 19,8 mm pour 21 mm de barre et de panneau empilés : en s'écartant de 1,2 mm, le bras haut pince le panneau contre la barre. Le dos, plus épais que le bras, ne s'ouvre presque pas : c'est le bras haut, long, qui fait ressort. Les bouts des bras sont chanfreinés pour entrer facilement.
 
 Le clip se pose au ras du bord du panneau, à chaque coin. Seule exception, au coin extérieur arrière droit : poser le clip à 40 mm du coin, dans l'axe du panneau. À la position la plus basse du cadre lumière, le clip passe ainsi à côté de la plaque du support du boîtier, qui arrive à la hauteur de la barre.
 
-Les clips dépassent de 2,5 mm à l'avant, à l'arrière et sur le dessus des barres. Au plus haut, ils restent 8 mm sous la ceinture haute.
+Les clips dépassent de 3,5 mm à l'avant et à l'arrière, et de 2,5 mm sur le dessus des barres. Au plus haut, ils restent 7,5 mm sous la ceinture haute.
 
-Encombrement : 14,5 × 25 × 14 mm, environ 1,8 g de PETG par clip, soit 32 g pour 18 clips.
+Encombrement : 20,5 × 24,3 × 14 mm, environ 2,5 g de PETG par clip, soit 45 g pour 18 clips.
 
 Avant de poser les clips, retirer l'ancien adhésif des barres et du dos des panneaux, au besoin avec de l'alcool isopropylique : un reste d'adhésif empêcherait le panneau de se plaquer contre la barre. La face LED remonte ainsi de 1 mm, l'épaisseur de l'adhésif.
 
 Impression (Bambu Studio, Bambu Lab X1C, buse de 0,4 mm) : importer le STL tel quel, il est déjà à plat, profil en C sur le plateau. Les bras fléchissent ainsi dans le plan des couches et ne cassent pas à la pose. Cloner pour obtenir 18 clips. PETG, couches de 0,20 mm, 4 parois, remplissage de 100 %. Aucun support ni bordure.
 
-Essayer un clip avant d'imprimer les autres : l'épaisseur réelle des tasseaux rabotés varie un peu. Si le clip entre trop difficilement, augmenter `CLIP_SQUEEZE` ; s'il ne serre pas, le diminuer, ou le passer à 0,8 mm pour une barre plus mince, puis relancer le script. Si le bras bas masque des LED, réduire `CLIP_LIP`. Si les panneaux chauffent au point de ramollir le PETG, imprimer les clips en ASA.
+Essayer un clip avant d'imprimer les autres : l'épaisseur réelle des tasseaux rabotés varie un peu. S'il ne serre pas assez, augmenter `CLIP_SQUEEZE` ; s'il entre trop difficilement, le diminuer, par pas de 0,2 mm, puis relancer le script. Si le bras bas masque des LED, réduire `CLIP_LIP`. Si les panneaux chauffent au point de ramollir le PETG, imprimer les clips en ASA.
 
 ## Boîtier de l'électronique
 
@@ -321,7 +321,7 @@ Principaux réglages, en tête de `cadre_bois.py` :
 | `LEG_H` | 660 mm | Hauteur des montants |
 | `FRAME_Z`, `HOLE_PITCH` | 280 à 550 mm, 30 mm | Positions du dessous des côtés du cadre lumière |
 | `PANEL_GAP` | 8 mm | Écart entre deux panneaux |
-| `CLIP_SQUEEZE`, `CLIP_LIP` | 0,4 mm, 6 mm | Serrage du clip sur la barre et le panneau, longueur du bras sous le panneau |
+| `CLIP_SQUEEZE`, `CLIP_LIP` | 1,2 mm, 6 mm | Serrage du clip sur la barre et le panneau, longueur du bras sous le panneau |
 | `PIN_D`, `PIN_L` | Ø 7,7 mm, 38 mm | Diamètre et longueur sous la poignée de la goupille, pour des trous de Ø 8 (`HOLE_D`) |
 | `DRAIN_XY`, `DRAIN_D` | (−110 ; 0), Ø 30 mm | Position et encombrement du passe-cloison du trop-plein |
 | `INLET_XY` | (110 ; 0) | Position du passe-cloison de l'arrivée d'eau |
