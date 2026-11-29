@@ -6,13 +6,13 @@ Deux ceintures en tasseau entourent les montants : la ceinture basse porte les q
 lattes du porte-bac, sur lesquelles repose le bac à semis ; le réservoir passe sous sa
 traverse avant et se glisse sous le bac par l'avant. La ceinture haute relie le haut
 des montants. Au-dessus, un cadre lumière reçoit les quatre panneaux
-LED de V1, collés dessous. Il coulisse entre les montants et repose sur quatre
+LED de V1, tenus dessous par des clips imprimés, glissés sur les bouts des barres. Il coulisse entre les montants et repose sur quatre
 goupilles imprimées en 3D qui traversent les montants, percés tous les 30 mm.
 
 Dépendances : pip install numpy trimesh manifold3d
 Usage : python CAD/cadre_bois.py
 Affiche la liste de débit, contrôle les jeux et écrit dans STL/ les pièces à imprimer
-(goupille et support du boîtier de l'électronique, dans leur sens d'impression), et les vues d'assemblage, montée et éclatée, non destinées à l'impression.
+(goupille, clip des panneaux et support du boîtier de l'électronique, dans leur sens d'impression), et les vues d'assemblage, montée et éclatée, non destinées à l'impression.
 
 Repère : x selon la longueur du bac (gauche-droite), y selon sa largeur (y < 0 à
 l'avant, côté ouvert), z vers le haut depuis la table. Unités : mm.
@@ -37,11 +37,10 @@ BAC_RIM_T = 3.0                   # épaisseur supposée du rebord
 RES = (255.0, 184.0, 140.0)
 RES_WALL = 3.0
 
-# ── Panneaux LED (ceux de V1) et adhésif 3M ────────────────────────────────────
+# ── Panneaux LED (ceux de V1) ──────────────────────────────────────────────────
 PANEL_L, PANEL_W, PANEL_T = 300.0, 80.0, 1.0
 PANEL_N = 4
 PANEL_GAP = 8.0                   # écart entre deux panneaux voisins
-TAPE_L, TAPE_W, TAPE_T = 30.0, 50.0, 1.0
 
 # ── Bois ───────────────────────────────────────────────────────────────────────
 TW, TL = 20.0, 40.0               # section des tasseaux rabotés : 20 × 40 mm
@@ -98,6 +97,23 @@ PIN_L = 38.0                      # sous la tête : montant 20 + jeu 1 + 17 dans
 PIN_TIP = 1.0                     # chanfrein de la pointe
 PIN_HEAD = (10.0, 16.0)           # poignée : longueur hors du montant, largeur (butée contre le montant)
 PETG_DENSITY = 1.27e-3            # g/mm³
+
+# ── Clips des panneaux ─────────────────────────────────────────────────────────
+# L'adhésif double face lâche à la chaleur des panneaux : chaque coin de panneau est tenu par
+# un petit clip imprimé en C, sans vis, glissé depuis l'extérieur sur le bout de la barre. Son
+# bras haut passe sur le dessus de la barre, son dos descend le long de la face extérieure de
+# la barre, au ras de laquelle arrive le bout du panneau, et son bras bas passe sous le coin
+# du panneau. Un peu plus serré que la barre et le panneau empilés, il les pince ensemble.
+CLIP_W = 14.0                     # largeur du clip, le long du bout du panneau
+CLIP_T = 2.5                      # épaisseur du dos et du bras haut
+CLIP_LIP_T = 2.0                  # épaisseur du bras bas, sous la face LED
+CLIP_HOOK = 12.0                  # bras haut : longueur sur le dessus de la barre
+CLIP_LIP = 6.0                    # bras bas : longueur sous le bout du panneau
+CLIP_SQUEEZE = 0.4                # serrage : ouverture plus petite que barre + panneau
+CLIP_CHAMFER = 0.8                # entrées chanfreinées au bout des bras
+CLIP_ROUND = 0.4                  # arrondi des arêtes du profil
+CLIP_BRK_CLEAR = 2.0              # jeu en x entre le clip arrière droit et le support du boîtier
+
 HOLE_PITCH = 30.0
 FRAME_Z = np.arange(280.0, 551.0, HOLE_PITCH)     # dessous des côtés du cadre lumière, une position par trou
 HERO_FRAME_Z = 340.0
@@ -179,7 +195,7 @@ def make_reservoir():
 
 def led_face(frame_z):
     """Hauteur de la face LED : panneaux collés sous les barres, posées sur les côtés."""
-    return frame_z + TL - TAPE_T - PANEL_T
+    return frame_z + TL - PANEL_T
 
 
 def leg_hole_z(frame_z):
@@ -216,16 +232,61 @@ def make_light_frame(z):
     return sides, bars
 
 
+def clip_profile():
+    """Profil du clip dans le plan (u, v) : u vers l'intérieur du cadre depuis la face extérieure
+    de la barre, v vers le haut depuis le dessous de la barre. Le panneau occupe v de -1 à 0."""
+    from shapely.geometry import Polygon
+    t, lt, c = CLIP_T, CLIP_LIP_T, CLIP_CHAMFER
+    lo = -PANEL_T                                                    # dessus du bras bas : face LED
+    hi = TW - CLIP_SQUEEZE                                           # dessous du bras haut
+    pts = [(-t, lo - lt), (CLIP_LIP, lo - lt), (CLIP_LIP, lo - c), (CLIP_LIP - c, lo), (0, lo), (0, hi),
+           (CLIP_HOOK - c, hi), (CLIP_HOOK, hi + c), (CLIP_HOOK, hi + t), (-t, hi + t)]
+    poly = Polygon(pts)
+    return poly.buffer(-CLIP_ROUND, 8).buffer(CLIP_ROUND, 8)         # arrondit les arêtes vives extérieures
+
+
+def make_clip():
+    """Clip dans son sens d'impression : profil en C à plat sur le plateau, largeur selon z.
+    x = u, y = v du profil."""
+    return trimesh.creation.extrude_polygon(clip_profile(), CLIP_W)
+
+
+@__import__("functools").lru_cache(maxsize=1)
+def _bracket_x0():
+    return float(make_bracket().bounds[0][0])
+
+
+def clip_positions():
+    """Clips des panneaux : (x du milieu, bout ±1). Un clip à chaque coin, au ras du bord du
+    panneau ; le clip du coin arrière droit est décalé pour passer à côté du support du boîtier."""
+    out = []
+    for px in PANEL_X:
+        for sx in (-1, 1):
+            x = px + sx * (PANEL_W / 2 - CLIP_W / 2)
+            for sy in (-1, 1):
+                if sy > 0 and x + CLIP_W / 2 > _bracket_x0() - CLIP_BRK_CLEAR:
+                    x = _bracket_x0() - CLIP_BRK_CLEAR - CLIP_W / 2
+                out.append((x, sy))
+    return out
+
+
+def place_clip(clip, x, sy, z):
+    """Pose le clip imprimé sur le bout sy (−1 avant, +1 arrière) de la barre du cadre en z."""
+    m = clip.copy().apply_translation((0, 0, -CLIP_W / 2))
+    # (u, v, w) → (x, y, z) : w selon x, u vers l'intérieur (−sy), v vers le haut ; rotation propre.
+    rot = np.array([[0, 0, -sy, 0], [-sy, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], dtype=float)
+    m.apply_transform(rot)
+    m.apply_translation((x, sy * PANEL_L / 2, z + TL))
+    return m
+
+
 def make_panels(z):
-    """Panneaux LED vers le bas, collés sous les barres par un adhésif à chaque bout."""
-    tapes, panels = [], []
-    top = z + TL - TAPE_T
-    for x in PANEL_X:
-        panels.append(box(x - PANEL_W / 2, x + PANEL_W / 2, -PANEL_L / 2, PANEL_L / 2, top - PANEL_T, top))
-        for s in (-1, 1):
-            yc = s * (PANEL_L / 2 - TAPE_L / 2 - 2)
-            tapes.append(box(x - TAPE_W / 2, x + TAPE_W / 2, yc - TAPE_L / 2, yc + TAPE_L / 2, top, z + TL))
-    return tapes, panels
+    """Panneaux LED vers le bas, plaqués contre le dessous des barres par un clip à chaque coin."""
+    top = z + TL                                                     # dessous des barres
+    panels = [box(x - PANEL_W / 2, x + PANEL_W / 2, -PANEL_L / 2, PANEL_L / 2, top - PANEL_T, top) for x in PANEL_X]
+    clip = make_clip()
+    clips = [place_clip(clip, x, sy, z) for x, sy in clip_positions()]
+    return clips, panels
 
 
 def make_pin():
@@ -421,7 +482,7 @@ def bracket_print(bracket):
 def assembly(frame_z=HERO_FRAME_Z):
     """Pièces en place, regroupées par type pour les colorer."""
     sides, bars = make_light_frame(frame_z)
-    tapes, panels = make_panels(frame_z)
+    clips, panels = make_panels(frame_z)
     return {
         "leg": [make_leg(sx, sy) for sx in (-1, 1) for sy in (-1, 1)],
         "rail": make_low_belt(),
@@ -431,7 +492,7 @@ def assembly(frame_z=HERO_FRAME_Z):
         "bac": [make_bac()],
         "frame": sides + bars,
         "pin": make_pins(frame_z),
-        "tape": tapes,
+        "clip": clips,
         "panel": panels,
         "bracket": [make_bracket()],
         "ebox": make_box(),
@@ -497,6 +558,25 @@ def check():
     expect(FRAME_Z[0] - BAC_TOP >= 10, f"côtés du cadre lumière à {FRAME_Z[0] - BAC_TOP:.0f} mm au-dessus du rebord du bac")
     side_gap = FRAME_SIDE_X[0] - outer_panel
     expect(side_gap >= 3, f"panneaux entre les côtés du cadre lumière : {side_gap:.1f} mm de jeu")
+    clip = make_clip()
+    expect(clip.is_watertight and clip.is_volume and clip_profile().geom_type == "Polygon",
+           "clip : maillage fermé, profil d'un seul tenant")
+    strain = 1.5 * CLIP_T * CLIP_SQUEEZE / CLIP_HOOK ** 2
+    expect(strain < 0.02, f"clip : bras haut écarté de {CLIP_SQUEEZE:.1f} mm à la pose, {strain * 100:.1f} % "
+           f"d'allongement, sans risque pour le PETG")
+    expect(CLIP_HOOK < TL - 5 and CLIP_LIP < TL, f"bras de {CLIP_HOOK:.0f} mm sur la barre et de {CLIP_LIP:.0f} mm "
+           f"sous le panneau, dans les {TL:.0f} mm de la barre")
+    xs = sorted(x for x, sy in clip_positions() if sy < 0)
+    expect(min(b - a for a, b in zip(xs, xs[1:])) >= CLIP_W + 2,
+           f"clips voisins de part et d'autre d'un écart : {PANEL_GAP:.0f} mm entre eux")
+    shifted = [x for x, sy in clip_positions() if sy > 0 and abs(abs(x) - (abs(PANEL_X[-1]) + PANEL_W / 2 - CLIP_W / 2)) > 0.01]
+    clips_low = [place_clip(clip, x, sy, FRAME_Z[0]) for x, sy in clip_positions()]
+    hit = trimesh.boolean.intersection([trimesh.util.concatenate(clips_low), make_bracket()], engine="manifold")
+    expect(hit.volume < 1e-3, f"clips loin du support du boîtier au plus bas ; clip arrière droit à "
+           f"{PANEL_X[-1] + PANEL_W / 2 - max(shifted) - CLIP_W / 2:.0f} mm du coin" if shifted else
+           "clips loin du support du boîtier au plus bas")
+    clip_top = FRAME_Z[-1] + TL + TW - CLIP_SQUEEZE + CLIP_T
+    expect(clip_top <= LEG_H - TL - 5, f"clips, au plus haut, {LEG_H - TL - clip_top:.1f} mm sous la ceinture haute")
     pin_in = PIN_L - TW - FRAME_CLEAR
     expect(8 <= pin_in < TW - 1, f"goupille engagée de {pin_in:.0f} mm dans le côté du cadre lumière, épais de {TW:.0f} mm")
     expect(min(PIN_HEAD[1], PIN_D - PIN_FLAT) < HOLE_D < PIN_HEAD[1], "poignée plus large que le trou : butée contre le montant")
@@ -540,7 +620,7 @@ def print_cut_list():
 
 def explode(groups):
     shifts = {"leg": (0, 0, 0), "rail": (0, 0, 0), "top": (0, 0, 300), "slat": (0, 0, 90), "reservoir": (0, -320, 0),
-              "bac": (0, 0, 170), "frame": (0, 0, 420), "pin": (110, 0, 420), "tape": (0, 0, 370),
+              "bac": (0, 0, 170), "frame": (0, 0, 420), "pin": (110, 0, 420), "clip": (0, 0, 320),
               "panel": (0, 0, 320), "bracket": (0, 80, 0), "ebox": (0, 170, 0)}
     out = {}
     for key, meshes in groups.items():
@@ -558,6 +638,10 @@ def main():
     pin.export(STL_DIR / "goupille_cadre_lumiere.stl")
     print(f"Goupille : {pin.extents[0]:.1f} × {pin.extents[1]:.1f} × {pin.extents[2]:.1f} mm, "
           f"{pin.volume * PETG_DENSITY:.1f} g de PETG, étanche : {pin.is_watertight}")
+    clip = make_clip()
+    clip.export(STL_DIR / "clip_panneau.stl")
+    print(f"Clip des panneaux : {clip.extents[0]:.1f} × {clip.extents[1]:.1f} × {clip.extents[2]:.1f} mm, "
+          f"{clip.volume * PETG_DENSITY:.1f} g de PETG, étanche : {clip.is_watertight}")
     bracket = bracket_print(make_bracket())
     bracket.export(STL_DIR / "support_boitier.stl")
     print(f"Support du boîtier : {bracket.extents[0]:.0f} × {bracket.extents[1]:.0f} × {bracket.extents[2]:.0f} mm, "

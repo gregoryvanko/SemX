@@ -46,7 +46,7 @@ Ce document décrit :
 - le [principe](V2/README.md#principe) et les [éléments du commerce](V2/README.md#éléments-du-commerce) (bac, réservoir, panneaux LED) ;
 - la [liste de débit](V2/README.md#liste-de-débit) des 8 pièces en bois numérotées et la quincaillerie, avec le [plan coté](V2/README.md#plan-coté-des-pièces) de chaque pièce, aussi en PDF à imprimer ;
 - le [montage](V2/README.md#montage) : [ceintures](V2/README.md#ceintures-basse-et-haute), [porte-bac](V2/README.md#porte-bac), [cadre lumière](V2/README.md#cadre-lumière) et [perçage des montants](V2/README.md#perçage-des-montants) ;
-- le [réglage de la hauteur](V2/README.md#réglage-de-la-hauteur) des LED, de 48 à 318 mm au-dessus du bac ;
+- le [réglage de la hauteur](V2/README.md#réglage-de-la-hauteur) des LED, de 49 à 319 mm au-dessus du bac ;
 - les [goupilles imprimées](V2/README.md#goupilles-imprimées) en PETG, le [support du boîtier de l'électronique](V2/README.md#boîtier-de-lélectronique) et l'[arrosage](V2/README.md#arrosage) par la pompe et le trop-plein ;
 - les [limites](V2/README.md#limites) connues de cette version.
 

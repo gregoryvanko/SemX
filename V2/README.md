@@ -10,7 +10,7 @@ Deuxième version de la partie mécanique de SemX. Le réservoir, le bac et les 
 - **Deux ceintures** en tasseau, vissées autour des montants, les relient entre eux et rendent la structure stable : la ceinture basse, dont le dessous est à 150 mm de la table, et la ceinture haute, au ras du haut des montants.
 - **Un porte-bac** de quatre lattes en tasseau, posées à plat sur la ceinture basse, porte le bac, dont le fond est à 210 mm de la table.
 - **Le réservoir** passe sous la ceinture basse avant et se glisse sous le bac par l'avant.
-- **Le cadre lumière** est fait de deux côtés, dans la largeur, et de deux barres posées dessus, dans la longueur. Les quatre panneaux LED sont collés sous les barres, entre les côtés. Le cadre coulisse entre les montants et repose sur quatre goupilles imprimées en 3D, qui traversent les montants percés tous les 30 mm.
+- **Le cadre lumière** est fait de deux côtés, dans la largeur, et de deux barres posées dessus, dans la longueur. Les quatre panneaux LED sont plaqués sous les barres, entre les côtés, par 16 petits clips imprimés en 3D, un à chaque coin, glissés sur les bouts des barres. Le cadre coulisse entre les montants et repose sur quatre goupilles imprimées en 3D, qui traversent les montants percés tous les 30 mm.
 - **Le boîtier de l'électronique** de V1 est debout au coin arrière droit, glissé dans un support imprimé en 3D, posé sur la ceinture basse et vissé dans le montant.
 
 Encombrement : 475 × 340 × 660 mm, ceintures comprises, et 435 × 300 mm entre les ceintures. Avec le boîtier de l'électronique et son support, au coin arrière droit, l'emprise au sol est de 478 × 390 mm. Dans la largeur, l'extérieur des montants est aligné sur la longueur des panneaux LED (300 mm) : les bouts des panneaux, des barres et des côtés du cadre lumière arrivent au ras des montants. Toutes les pièces de bois sont taillées dans du tasseau raboté de 20 × 40 mm.
@@ -21,7 +21,7 @@ Encombrement : 475 × 340 × 660 mm, ceintures comprises, et 435 × 300 mm entre
 |---|---|---|
 | Bac à semis en plastique | Intérieur : 340 × 205 mm au fond, 355 × 220 mm en haut. Extérieur en haut, rebord compris : 375 × 240 mm. Hauteur : 60 mm | Posé à plat sur les lattes du porte-bac |
 | Réservoir d'eau | 255 × 184 × 140 mm | Reçoit la pompe immergée |
-| Panneaux LED (ceux de V1) | 4 panneaux de 300 × 80 × 1 mm | Collés avec 8 adhésifs double face 3M de 30 × 50 mm |
+| Panneaux LED (ceux de V1) | 4 panneaux de 300 × 80 × 1 mm | Tenus par 16 clips imprimés, voir [Clips des panneaux](#clips-des-panneaux-imprimés) |
 | Boîtier de l'électronique (celui de V1) | 100 × 125 × 61,4 mm, couvercle compris : 62,8 mm | Imprimé à partir de [`V1/STL/`](../V1/STL/), voir [V1](../V1/README.md#boîtier-de-lélectronique) |
 
 Le modèle suppose une paroi de 2 mm et un rebord plat de 3 mm pour le bac : seules les cotes mesurées comptent pour le cadre.
@@ -50,7 +50,7 @@ Orientation des tasseaux :
 - **Montants** : face de 40 mm vers la gauche et la droite. Les trous Ø 8 traversent les 20 mm et laissent 16 mm de bois de chaque côté, et les 40 mm raidissent la structure dans le sens avant-arrière.
 - **Ceintures et côtés du cadre lumière** : sur chant, 40 mm de haut, pour ne pas fléchir.
 - **Lattes du porte-bac** : à plat, 40 mm de large, pour porter le fond du bac.
-- **Barres du cadre lumière** : à plat, 40 mm de large, posées sur les côtés, pour recevoir les adhésifs de 30 mm sous les panneaux.
+- **Barres du cadre lumière** : à plat, 40 mm de large, posées sur les côtés, pour porter les panneaux, pincés contre leur dessous par les clips.
 
 ### Plan coté des pièces
 
@@ -60,9 +60,9 @@ Chaque pièce est dessinée vue sur sa face de 40 mm, avec sa longueur, ses per�
 
 ## Montage
 
-![Vue éclatée : montants, ceinture basse, lattes du porte-bac, réservoir, bac, panneaux LED, adhésifs, cadre lumière, goupilles et ceinture haute](CAD/images/cadre_eclate.png)
+![Vue éclatée : montants, ceinture basse, lattes du porte-bac, réservoir, bac, panneaux LED et clips, cadre lumière, goupilles et ceinture haute](CAD/images/cadre_eclate.png)
 
-Les numéros renvoient à la liste de débit et au [plan coté](#plan-coté-des-pièces). De bas en haut : montants et ceinture basse, réservoir (sorti vers l'avant), lattes du porte-bac (soulevées), bac, panneaux et adhésifs, cadre lumière et goupilles, ceinture haute (soulevée).
+Les numéros renvoient à la liste de débit et au [plan coté](#plan-coté-des-pièces). De bas en haut : montants et ceinture basse, réservoir (sorti vers l'avant), lattes du porte-bac (soulevées), bac, panneaux et clips, cadre lumière et goupilles, ceinture haute (soulevée).
 
 ### Ceintures basse et haute
 
@@ -95,9 +95,9 @@ Le cadre lumière reste à l'intérieur des montants : la ceinture haute ne le g
 
 1. Poser les deux barres (6), à plat, sur les deux côtés (5) posés sur chant, au ras des bouts des côtés et de leur face extérieure : leurs bords extérieurs sont alors à 300 mm l'un de l'autre, la longueur des panneaux. Deux vis 4 × 40 mm par croisement, de haut en bas à travers la barre, et de la colle. Vérifier l'équerrage avant que la colle prenne.
 2. Vérifier que le cadre entre entre les montants avec environ 1 mm de jeu de chaque côté. Il se met en place par l'avant, en le glissant à plat entre les deux montants avant (393 mm de large pour 395 mm de passage), entre les deux ceintures.
-3. Dégraisser le dessous des barres et le dos des panneaux à l'alcool isopropylique. Coller un adhésif à chaque bout de panneau, puis les panneaux sous les barres, LED vers le bas, dans le sens avant-arrière, avec 8 mm d'écart entre deux panneaux. Les panneaux se logent entre les côtés, avec 4,5 mm de jeu de chaque côté.
+3. Retourner le cadre, barres sur la table : les panneaux se posent alors à plat dans le cadre, LED vers le haut, dans le sens avant-arrière, leurs bouts au ras des bords extérieurs des barres, avec 8 mm d'écart entre deux panneaux. Les panneaux se logent entre les côtés, avec 4,5 mm de jeu de chaque côté. Glisser un [clip](#clips-des-panneaux-imprimés) sur chaque coin, puis remettre le cadre à l'endroit.
 
-![Dessous du cadre lumière : panneaux et adhésifs, deux panneaux retirés](CAD/images/cadre_detail_panneaux.png)
+![Dessous du cadre lumière : panneaux et clips, deux panneaux retirés](CAD/images/cadre_detail_panneaux.png)
 
 Les quatre panneaux couvrent 344 mm sur les 355 mm de longueur intérieure du bac, et 300 mm sur ses 220 mm de largeur : les bouts des panneaux dépassent de 40 mm à l'avant et à l'arrière.
 
@@ -109,7 +109,7 @@ Chaque goupille traverse le montant, de l'extérieur vers l'intérieur, et entre
 
 ![Cadre lumière aux hauteurs minimale et maximale](CAD/images/cadre_hauteurs.png)
 
-La face LED se règle sur 10 positions, de **48 à 318 mm au-dessus du bord du bac**, tous les 30 mm. Au plus bas, le dessous des côtés du cadre passe 10 mm au-dessus du rebord du bac.
+La face LED se règle sur 10 positions, de **49 à 319 mm au-dessus du bord du bac**, tous les 30 mm. Au plus bas, le dessous des côtés du cadre passe 10 mm au-dessus du rebord du bac.
 
 ### Perçage des montants
 
@@ -139,6 +139,32 @@ Impression (Bambu Studio, imprimante Bambu Lab avec buse de 0,4 mm) :
 4. Aucun support ni bordure n'est nécessaire.
 
 Essayer une goupille dans un trou avant d'imprimer les autres. Le diamètre réel d'un trou percé dans le bois varie selon le foret et l'essence : si la goupille force, réduire `PIN_D` de 0,1 ou 0,2 mm ; si elle a trop de jeu, l'augmenter, puis relancer le script.
+
+## Clips des panneaux imprimés
+
+L'adhésif double face lâche à la chaleur des panneaux. Chaque coin de panneau est donc tenu par un petit clip en C, sans vis ni colle, imprimé à partir de [`STL/clip_panneau.stl`](STL/clip_panneau.stl). Imprimer 16 clips, un par coin, plus 2 de rechange. Ils sont tous identiques.
+
+![Clip à plat, clips en place vus de dessus et de dessous, et coupe d'un clip sur la barre et le panneau](CAD/images/cadre_clips.png)
+
+Le bout de chaque panneau arrive au ras de la face extérieure de la barre. Le clip se glisse depuis l'extérieur sur ce bout de barre :
+
+- son **bras haut**, de 12 mm, passe sur le dessus de la barre ;
+- son **dos**, de 2,5 mm, descend le long de la face extérieure de la barre et arrête le bout du panneau ;
+- son **bras bas**, de 6 mm, passe sous le coin du panneau, côté LED, sur 14 mm de large.
+
+L'ouverture fait 20,6 mm pour 21 mm de barre et de panneau empilés : en s'écartant de 0,4 mm, le bras haut pince le panneau contre la barre. Les bouts des bras sont chanfreinés pour entrer facilement.
+
+Le clip se pose au ras du bord du panneau, à chaque coin. Seule exception, au coin extérieur arrière droit : poser le clip à 40 mm du coin, dans l'axe du panneau. À la position la plus basse du cadre lumière, le clip passe ainsi à côté de la plaque du support du boîtier, qui arrive à la hauteur de la barre.
+
+Les clips dépassent de 2,5 mm à l'avant, à l'arrière et sur le dessus des barres. Au plus haut, ils restent 8 mm sous la ceinture haute.
+
+Encombrement : 14,5 × 25 × 14 mm, environ 1,8 g de PETG par clip, soit 32 g pour 18 clips.
+
+Avant de poser les clips, retirer l'ancien adhésif des barres et du dos des panneaux, au besoin avec de l'alcool isopropylique : un reste d'adhésif empêcherait le panneau de se plaquer contre la barre. La face LED remonte ainsi de 1 mm, l'épaisseur de l'adhésif.
+
+Impression (Bambu Studio, Bambu Lab X1C, buse de 0,4 mm) : importer le STL tel quel, il est déjà à plat, profil en C sur le plateau. Les bras fléchissent ainsi dans le plan des couches et ne cassent pas à la pose. Cloner pour obtenir 18 clips. PETG, couches de 0,20 mm, 4 parois, remplissage de 100 %. Aucun support ni bordure.
+
+Essayer un clip avant d'imprimer les autres : l'épaisseur réelle des tasseaux rabotés varie un peu. Si le clip entre trop difficilement, augmenter `CLIP_SQUEEZE` ; s'il ne serre pas, le diminuer, ou le passer à 0,8 mm pour une barre plus mince, puis relancer le script. Si le bras bas masque des LED, réduire `CLIP_LIP`. Si les panneaux chauffent au point de ramollir le PETG, imprimer les clips en ASA.
 
 ## Boîtier de l'électronique
 
@@ -266,10 +292,11 @@ Si le tuyau entre trop difficilement, augmenter `OPENING` de 0,5 mm ; si l'attac
 
 | Fichier | Rôle |
 |---|---|
-| [`CAD/cadre_bois.py`](CAD/cadre_bois.py) | Script paramétrique : affiche la liste de débit, contrôle les jeux (réservoir, trop-plein, arrivée d'eau, panneaux, cadre lumière, goupilles) et écrit dans `STL/` la goupille et les vues d'assemblage |
+| [`CAD/cadre_bois.py`](CAD/cadre_bois.py) | Script paramétrique : affiche la liste de débit, contrôle les jeux (réservoir, trop-plein, arrivée d'eau, panneaux, cadre lumière, goupilles) et écrit dans `STL/` la goupille, le clip des panneaux, le support du boîtier et les vues d'assemblage |
 | [`CAD/rendu_cadre.py`](CAD/rendu_cadre.py) | Régénère les images de ce document dans `CAD/images/` |
 | [`CAD/plan_pieces.py`](CAD/plan_pieces.py) | Régénère le plan coté des pièces : `CAD/images/cadre_pieces_cotes.png` et `plan_pieces_bois.pdf` |
 | `STL/goupille_cadre_lumiere.stl` | Goupille à imprimer, déjà posée sur son méplat |
+| `STL/clip_panneau.stl` | Clip d'un coin de panneau LED, à imprimer à plat |
 | `STL/support_boitier.stl` | Support à glissière du boîtier de l'électronique à imprimer, déjà debout |
 | [`CAD/passe_cloison.py`](CAD/passe_cloison.py), `STL/passe_cloison_*.stl` | Passe-cloisons de l'arrivée d'eau et du trop-plein : corps, tubes du trop-plein, écrou et joint plat, déjà posés dans leur sens d'impression |
 | [`CAD/attache_tuyaux.py`](CAD/attache_tuyaux.py), `STL/attache_tuyaux_8mm.stl` | Attache qui tient côte à côte deux tuyaux souples de Ø 8 mm, à imprimer à plat |
@@ -294,6 +321,7 @@ Principaux réglages, en tête de `cadre_bois.py` :
 | `LEG_H` | 660 mm | Hauteur des montants |
 | `FRAME_Z`, `HOLE_PITCH` | 280 à 550 mm, 30 mm | Positions du dessous des côtés du cadre lumière |
 | `PANEL_GAP` | 8 mm | Écart entre deux panneaux |
+| `CLIP_SQUEEZE`, `CLIP_LIP` | 0,4 mm, 6 mm | Serrage du clip sur la barre et le panneau, longueur du bras sous le panneau |
 | `PIN_D`, `PIN_L` | Ø 7,7 mm, 38 mm | Diamètre et longueur sous la poignée de la goupille, pour des trous de Ø 8 (`HOLE_D`) |
 | `DRAIN_XY`, `DRAIN_D` | (−110 ; 0), Ø 30 mm | Position et encombrement du passe-cloison du trop-plein |
 | `INLET_XY` | (110 ; 0) | Position du passe-cloison de l'arrivée d'eau |
@@ -303,7 +331,8 @@ Principaux réglages, en tête de `cadre_bois.py` :
 - Les cotes du bac sont celles mesurées. Son épaisseur de paroi et la forme de son rebord sont supposées, sans effet sur le cadre.
 - Le réservoir ne passe sous la ceinture basse avant qu'avec 10 mm de marge : un réservoir plus haut, ou posé sur un support, demande d'augmenter `CLEAR_UNDER`, ce qui rehausse toute la structure.
 - Le fond du bac repose sur les lattes, sauf au droit de la fente centrale de 40 mm. Un fond très souple peut s'y creuser légèrement sous le poids du terreau mouillé : réduire `DRAIN_GAP` si nécessaire, sans descendre sous l'encombrement du passe-cloison.
-- Les panneaux ne sont tenus qu'à leurs deux bouts, sur 236 mm de portée libre entre les adhésifs, comme dans V1.
+- Les panneaux ne sont tenus qu'à leurs deux bouts, sur 288 mm de portée libre entre les clips.
 - Au plus bas (trou à 300 mm), l'arrière du cadre lumière arrive au ras de la plaque du support du boîtier, sans jeu : le cadre se glisse par l'avant et vient en butée contre elle.
 - Les passe-cloisons n'ont pas été imprimés ni essayés : le jeu du filet (`CLEAR`), le serrage de l'embout dans le tuyau (`TUBE_ID`) et l'étanchéité du cône du trop-plein sont à vérifier sur une première impression, avant de percer le bac. Si le cône fuit, essayer des couches plus fines, ou réduire `CONE_TAPER` pour un emboîtement plus long.
+- Les clips n'ont pas été imprimés ni essayés. Le modèle suppose les coins des panneaux libres de LED sur 6 × 14 mm, et aucune fiche à leurs coins : vérifier sur un panneau. Leur serrage dépend de l'épaisseur réelle des barres (`CLIP_SQUEEZE`).
 - Le support du boîtier n'a pas été imprimé ni essayé : le jeu de 0,5 mm par côté dans la glissière dépend de la précision de l'impression, du boîtier comme du support. Si le boîtier force, augmenter `BRK_CLEAR` dans le script ; s'il bouge trop, le diminuer.

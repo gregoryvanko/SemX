@@ -31,6 +31,7 @@ COLORS = {
     "bracket": "#2f6fab",
     "ebox": "#b9bec4",
     "tape": "#f2a33a",
+    "clip": "#e07b28",
     "panel": "#e4e7ea",
     "oring": "#1f1f1f",
     "tube": "#d9e6ee",
@@ -149,17 +150,17 @@ def render_pin():
 def render_under():
     """Porte-bac et réservoir, vus de l'avant, bac et cadre lumière retirés."""
     p = new_plotter((1800, 1200))
-    add_groups(p, c.assembly(), skip=("frame", "pin", "tape", "panel", "bac"))
+    add_groups(p, c.assembly(), skip=("frame", "pin", "clip", "panel", "bac"))
     p.camera_position = [(380, -1100, 420), (0, 0, 110), UP]
     p.camera.view_angle = 26
     shot(p, "cadre_reservoir.png")
 
 
 def render_panels():
-    """Vue de dessous du cadre lumière : panneaux et adhésifs."""
+    """Vue de dessous du cadre lumière : panneaux et clips."""
     p = new_plotter((1800, 1200))
     groups = c.assembly(c.HERO_FRAME_Z)
-    for key in ("frame", "tape"):
+    for key in ("frame", "clip"):
         for m in groups[key]:
             add(p, m, COLORS[key])
     for m in groups["panel"][:2]:
@@ -240,6 +241,55 @@ def render_bracket_part():
         caption(p, title)
         views.append(shot(p))
     Image.fromarray(np.hstack(views)).save(OUT / "cadre_support_boitier.png", optimize=True)
+
+
+def render_clip_part():
+    """Clip seul, à plat comme sur le plateau, et clips en place à un coin du cadre lumière."""
+    views = []
+    p = pv.Plotter(off_screen=True, window_size=(800, 800))
+    p.set_background(BACKGROUND)
+    m = c.make_clip()
+    m.apply_translation(-m.bounds.mean(axis=0))
+    add(p, m, COLORS["clip"])
+    p.camera_position = [(-30, -45, 60), (0, 0, 0), UP]
+    p.camera.view_angle = 30
+    caption(p, "Clip, à plat comme sur le plateau")
+    views.append(shot(p))
+    z = c.HERO_FRAME_Z
+    groups = c.assembly(z)
+    focus = (c.PANEL_X[1] + 40, -c.PANEL_L / 2, z + c.TL + 4)
+    for cam, title in (((focus[0] + 150, focus[1] - 230, focus[2] + 170), "Coin avant, vu de dessus"),
+                       ((focus[0] + 150, focus[1] - 230, focus[2] - 150), "Vu de dessous, côté LED")):
+        p = pv.Plotter(off_screen=True, window_size=(1000, 800))
+        p.set_background(BACKGROUND)
+        for key in ("frame", "clip", "panel"):
+            for mm in groups[key]:
+                add(p, mm, COLORS[key])
+        p.camera_position = [cam, focus, UP]
+        p.camera.view_angle = 30
+        caption(p, title)
+        views.append(shot(p))
+    # Profil, de côté, coupé au milieu d'un clip.
+    x, _ = c.clip_positions()[0]
+    half = c.box(x, 1000, -1000, 1000, 0, 2000)
+    p = pv.Plotter(off_screen=True, window_size=(800, 800))
+    p.set_background(BACKGROUND)
+    for key in ("frame", "clip", "panel"):
+        for mm in groups[key]:
+            if mm.bounds[0][1] > 0 or mm.bounds[1][0] < x or mm.bounds[0][0] > x + 100:
+                continue
+            cut = c.trimesh.boolean.intersection([mm, half], engine="manifold")
+            if len(cut.faces):
+                add(p, cut, COLORS[key])
+    f = (x, -c.PANEL_L / 2 + 8, z + c.TL + 9)
+    p.camera_position = [(x - 200, f[1], f[2]), f, UP]
+    p.enable_parallel_projection()
+    p.camera.parallel_scale = 24
+    caption(p, "Coupe : barre, panneau et clip")
+    views.append(shot(p))
+    top = np.hstack([views[0], views[1]])
+    bottom = np.hstack([views[2], views[3]])
+    Image.fromarray(np.vstack([top, bottom])).save(OUT / "cadre_clips.png", optimize=True)
 
 
 def render_pin_part():
@@ -344,6 +394,7 @@ def main():
     render_bulkhead()
     render_drain()
     render_pin_part()
+    render_clip_part()
     render_bracket_part()
     render_box()
     render_belt()
